@@ -3,7 +3,7 @@
 An Arduino-powered ultrasonic radar turret that sweeps a perimeter, lights an LED, and sounds a passive buzzer whenever an object enters its 10 cm detection zone.
 
 ## Demo Video
-*Demo video link coming soon!*
+https://www.youtube.com/watch?v=G8bHN_u6fcI
 
 ## Hardware & Pinout
 - **Board:** Arduino UNO (Elegoo UNO R3)
