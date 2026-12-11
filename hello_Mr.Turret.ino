@@ -41,7 +41,7 @@ void scanAngle(int angle) {
   int distanceCm = readDistanceCm();
 
   if (distanceCm > 0 && distanceCm <= discoveryRangeCm) {
-    sayHi();
+    radarAlarm();
   } else {
     digitalWrite(ledPin, LOW);
     noTone(buzzerPin);
@@ -58,7 +58,7 @@ void scanAngle(int angle) {
   }
 }
 
-void sayHi() {
+void radarAlarm() {
   digitalWrite(ledPin, HIGH);
 
   // sounds more like a siren to me than a cheerful "hi" chirp
