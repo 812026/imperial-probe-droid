@@ -4,9 +4,9 @@ const int trigPin = 9;
 const int echoPin = 10;
 const int servoPin = 11;
 const int ledPin = 13;
-const int buzzerPin = 8; 
+const int buzzerPin = 8;
 
-const int discoveryRangeCm = 10; // Light LED when a target enters 10 cm
+const int discoveryRangeCm = 10; // Trigger when a target enters 10 cm
 
 Servo scannerServo;
 
@@ -23,11 +23,13 @@ void setup() {
 }
 
 void loop() {
+  // Sweep forward: 45° to 135°
   for (int angle = 45; angle <= 135; angle += 2) {
     scanAngle(angle);
   }
 
-  for (int angle = 45; angle >= 135; angle -= 2) {
+  // Sweep back: 135° to 45°
+  for (int angle = 135; angle >= 45; angle -= 2) {
     scanAngle(angle);
   }
 }
@@ -39,11 +41,10 @@ void scanAngle(int angle) {
   int distanceCm = readDistanceCm();
 
   if (distanceCm > 0 && distanceCm <= discoveryRangeCm) {
-    digitalWrite(ledPin, HIGH);
-    tone(buzzerPin, 1200, 120); // beep when object is within 10 cm
+    sayHi();
   } else {
     digitalWrite(ledPin, LOW);
-    noTone(buzzerPin); // stay quiet when outside 10 cm
+    noTone(buzzerPin);
   }
 
   Serial.print("Angle: ");
@@ -55,6 +56,20 @@ void scanAngle(int angle) {
     Serial.print(distanceCm);
     Serial.println(" cm");
   }
+}
+
+void sayHi() {
+  digitalWrite(ledPin, HIGH);
+
+  // Cheerful upward "Hi!" chirp
+  for (int freq = 600; freq <= 1250; freq += 25) {
+    tone(buzzerPin, freq);
+    delay(8);
+  }
+  delay(80);
+
+  noTone(buzzerPin);
+  digitalWrite(ledPin, LOW);
 }
 
 int readDistanceCm() {
