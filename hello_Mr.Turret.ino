@@ -61,7 +61,7 @@ void scanAngle(int angle) {
 void sayHi() {
   digitalWrite(ledPin, HIGH);
 
-  // Cheerful upward "Hi!" chirp
+  // sounds more like a siren to me than a cheerful "hi" chirp
   for (int freq = 600; freq <= 1250; freq += 25) {
     tone(buzzerPin, freq);
     delay(8);
