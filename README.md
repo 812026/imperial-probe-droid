@@ -4,7 +4,7 @@ An Arduino-powered ultrasonic radar turret that sweeps a perimeter, lights an LE
 
 ## Demo Videos
 
-- https://www.youtube.com/watch?v=G8bHN_u6fcI)
+- https://www.youtube.com/watch?v=G8bHN_u6fcI
 - [Updated Radar & Buzzer Demo](https://youtube.com/shorts/SMkSItSj4ns?feature=share)
 
 
